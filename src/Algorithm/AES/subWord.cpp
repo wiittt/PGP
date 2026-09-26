@@ -43,3 +43,11 @@ std::vector<std::vector<uint8_t>> aes::subBytes(const std::vector<std::vector<ui
     }
     return subedBlock;
 }
+
+std::vector<uint8_t> aes::rotWord(const std::vector<uint8_t> &word) const
+{
+    if (word.size() != 4)
+        return std::vector<uint8_t>();
+    return {word[1], word[2], word[3], word[0]};
+}
+
