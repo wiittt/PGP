@@ -51,7 +51,7 @@ std::vector<uint8_t> aes::rotWord(const std::vector<uint8_t> &word) const
     return {word[1], word[2], word[3], word[0]};
 }
 
-bool aes::shiftRowBytes(std::vector<std::vector<uint8_t>> &block, size_t byte) const
+bool aes::shiftRowBytes(std::vector<std::vector<uint8_t>> &block, const size_t &byte) const
 {
     if (block.size() != 4)
         return false;
@@ -78,4 +78,12 @@ std::vector<std::vector<uint8_t>> aes::shiftRows(const std::vector<std::vector<u
                 return {};
     }
     return shiftedBlock;
+}
+
+bool aes::rCon(std::vector<uint8_t> &word, const size_t &round) const
+{
+    if (word.size() != 4 || round >= 10)
+        return false;
+    word.at(0) = word.at(0) ^ RCON[round];
+    return true;
 }
