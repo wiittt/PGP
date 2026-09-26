@@ -21,6 +21,8 @@ class aes {
         std::vector<uint8_t> subWord(const std::vector<uint8_t> &word) const;
         std::vector<std::vector<uint8_t>> subBytes(const std::vector<std::vector<uint8_t>> &block) const;
         std::vector<uint8_t> aes::rotWord(const std::vector<uint8_t> &word) const;
+        bool aes::shiftRowBytes(std::vector<std::vector<uint8_t>> &block, size_t byte) const;
+        std::vector<std::vector<uint8_t>> shiftRows(const std::vector<std::vector<uint8_t>> &block) const;
 
         static constexpr std::array<unsigned char, 256> SBOX = {
             0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76, // 0x

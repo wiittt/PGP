@@ -21,7 +21,7 @@ std::vector<uint8_t> aes::subWord(const std::vector<uint8_t> &word) const
     std::vector<uint8_t> subedWord;
 
     if (word.size() != 4)
-        return std::vector<uint8_t>();
+        return {};
     for (size_t i = 0; i < 4; i++) {
         subedWord.push_back(SBOX[word[i]]);
     }
@@ -34,7 +34,7 @@ std::vector<std::vector<uint8_t>> aes::subBytes(const std::vector<std::vector<ui
     std::vector<uint8_t> word;
 
     if (block.size() != 4)
-        return subedBlock;
+        return {};
     for (size_t i = 0; i < 4; i++) {
         word = subWord(block[i]);
         if (word.empty())
@@ -47,7 +47,35 @@ std::vector<std::vector<uint8_t>> aes::subBytes(const std::vector<std::vector<ui
 std::vector<uint8_t> aes::rotWord(const std::vector<uint8_t> &word) const
 {
     if (word.size() != 4)
-        return std::vector<uint8_t>();
+        return {};
     return {word[1], word[2], word[3], word[0]};
 }
 
+bool aes::shiftRowBytes(std::vector<std::vector<uint8_t>> &block, size_t byte) const
+{
+    if (block.size() != 4)
+        return false;
+    for (size_t i = 0; i < 4; i++)
+        if (block[i].size() != 4)
+            return false;
+    uint8_t firstByte = block[0][byte];
+    block[0][byte] = block[1][byte];
+    block[1][byte] = block[2][byte];
+    block[2][byte] = block[3][byte];
+    block[3][byte] = firstByte;
+    return true;
+}
+
+std::vector<std::vector<uint8_t>> aes::shiftRows(const std::vector<std::vector<uint8_t>> &block) const
+{
+    std::vector<std::vector<uint8_t>> shiftedBlock(block);
+
+    if (block.size() != 4)
+        return {};
+    for (size_t i = 0; i < 4; i++) {
+        for (size_t j = 0; j < i; j++)
+            if (!shiftRowBytes(shiftedBlock, i))
+                return {};
+    }
+    return shiftedBlock;
+}
