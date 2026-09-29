@@ -20,10 +20,14 @@ class aes {
         std::vector<unsigned char> AddRoundKey(const std::vector<unsigned char> &message, const std::vector<unsigned char> &key) const;
         std::vector<uint8_t> subWord(const std::vector<uint8_t> &word) const;
         std::vector<std::vector<uint8_t>> subBytes(const std::vector<std::vector<uint8_t>> &block) const;
-        std::vector<uint8_t> aes::rotWord(const std::vector<uint8_t> &word) const;
-        bool aes::shiftRowBytes(std::vector<std::vector<uint8_t>> &block, const size_t &byte) const;
+        std::vector<uint8_t> rotWord(const std::vector<uint8_t> &word) const;
+        bool shiftRowBytes(std::vector<std::vector<uint8_t>> &block, const size_t &byte) const;
         std::vector<std::vector<uint8_t>> shiftRows(const std::vector<std::vector<uint8_t>> &block) const;
         bool rCon(std::vector<uint8_t> &word, const size_t &round) const;
+        std::vector<std::vector<uint8_t>> keyExpansion(const std::vector<std::vector<uint8_t>> &key) const;
+        bool applyFunctionsExp(std::vector<uint8_t> &word, const size_t &round) const;
+        std::vector<uint8_t> xorWords(const std::vector<uint8_t> &word1, const std::vector<uint8_t> &word2) const;
+
 
         static constexpr std::array<unsigned char, 256> SBOX = {
             0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76, // 0x
@@ -70,6 +74,7 @@ class aes {
 
     protected:
     private:
+        
 };
 
 #endif /* !AES_HPP_ */

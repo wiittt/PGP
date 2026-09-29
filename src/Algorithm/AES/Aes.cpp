@@ -87,3 +87,33 @@ bool aes::rCon(std::vector<uint8_t> &word, const size_t &round) const
     word.at(0) = word.at(0) ^ RCON[round];
     return true;
 }
+
+std::vector<uint8_t> aes::xorWords(const std::vector<uint8_t> &word1, const std::vector<uint8_t> &word2) const
+{
+    std::vector<uint8_t> xored;
+
+    for (size_t i = 0; i < 4; i++)
+        xored.push_back(word1[i] ^ word2[i]);
+    return xored;
+}
+
+bool aes::applyFunctionsExp(std::vector<uint8_t> &word, const size_t &round) const
+{
+    word = rotWord(word);
+    word = subWord(word);
+    rCon(word, round);
+    return true;
+}
+
+std::vector<std::vector<uint8_t>> aes::keyExpansion(const std::vector<std::vector<uint8_t>> &key) const
+{
+    std::vector<std::vector<uint8_t>> expandedKey(key);
+
+    for (size_t i = 4; i < 44; i++) {
+        expandedKey.push_back(expandedKey[i - 1]);
+        if (i % 4 == 0)
+            applyFunctionsExp(expandedKey[i], ((i / 4) - 1));
+        expandedKey[i] = xorWords(expandedKey[i], expandedKey[i - 4]);
+    }
+    return expandedKey;
+}
