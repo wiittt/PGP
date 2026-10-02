@@ -17,7 +17,7 @@ class aes {
         aes() = default;
         ~aes() = default;
 
-        std::vector<unsigned char> AddRoundKey(const std::vector<unsigned char> &message, const std::vector<unsigned char> &key) const;
+        std::vector<uint8_t> AddRoundKey(const std::vector<uint8_t> &message, const std::vector<uint8_t> &key) const;
         std::vector<uint8_t> subWord(const std::vector<uint8_t> &word) const;
         std::vector<std::vector<uint8_t>> subBytes(const std::vector<std::vector<uint8_t>> &block) const;
         std::vector<uint8_t> rotWord(const std::vector<uint8_t> &word) const;
@@ -27,6 +27,12 @@ class aes {
         std::vector<std::vector<uint8_t>> keyExpansion(const std::vector<std::vector<uint8_t>> &key) const;
         bool applyFunctionsExp(std::vector<uint8_t> &word, const size_t &round) const;
         std::vector<uint8_t> xorWords(const std::vector<uint8_t> &word1, const std::vector<uint8_t> &word2) const;
+        uint8_t xtime(uint8_t byte) const;
+        void mixColumn(std::vector<uint8_t> &column) const;
+        void mixColumns(std::vector<std::vector<uint8_t>> &columns) const;
+        std::vector<std::vector<uint8_t>> aes::aesCypherMsg(
+            std::vector<std::vector<uint8_t>> key,
+            std::vector<std::vector<uint8_t>> message) const;
 
 
         static constexpr std::array<unsigned char, 256> SBOX = {

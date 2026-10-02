@@ -7,10 +7,11 @@
 
 #include "AES/Aes.hpp"
 
-std::vector<unsigned char> aes::AddRoundKey(const std::vector<unsigned char> &message,
-    const std::vector<unsigned char> &key) const
+////// Aes cyphering utils functions //////
+std::vector<uint8_t> aes::AddRoundKey(const std::vector<uint8_t> &message,
+    const std::vector<uint8_t> &key) const
 {
-    std::vector<unsigned char> result;
+    std::vector<uint8_t> result;
     for (size_t i = 0; i < message.size(); i++)
         result.push_back(message[i] ^ key[i]);
     return result;
@@ -117,3 +118,70 @@ std::vector<std::vector<uint8_t>> aes::keyExpansion(const std::vector<std::vecto
     }
     return expandedKey;
 }
+
+uint8_t aes::xtime(uint8_t byte) const
+{
+    bool bit = (byte & 0x80) != 0;
+
+    byte = byte << 1;
+    if (bit)
+        byte = byte ^ 0x1B;
+    return byte;
+}
+
+void aes::mixColumn(std::vector<uint8_t> &column) const
+{
+    uint8_t c0 = column[0];
+    uint8_t c1 = column[1];
+    uint8_t c2 = column[2];
+    uint8_t c3 = column[3];
+
+    uint8_t r0 = xtime(c0) ^ (xtime(c1) ^ c1) ^ c2 ^ c3;
+    uint8_t r1 = c0 ^ xtime(c1) ^ (xtime(c2) ^ c2) ^ c3;
+    uint8_t r2 = c0 ^ c1 ^ xtime(c2) ^ (xtime(c3) ^ c3);
+    uint8_t r3 = (xtime(c0) ^ c0) ^ c1 ^ c2 ^ xtime(c3);
+
+    column[0] = r0;
+    column[1] = r1;
+    column[2] = r2;
+    column[3] = r3;
+}
+
+void aes::mixColumns(std::vector<std::vector<uint8_t>> &columns) const
+{
+    size_t size = columns.size();
+
+    for (size_t i = 0; i < size; i++) {
+        mixColumn(columns[i]);
+    }
+}
+////// Aes cyphering utils functions //////
+
+
+
+////// Aes use functions //////
+std::vector<std::vector<uint8_t>> aes::aesCypherMsg(
+    std::vector<std::vector<uint8_t>> key,
+    std::vector<std::vector<uint8_t>> message) const
+{
+    std::vector<std::vector<uint8_t>> expandedKey = keyExpansion(key);
+
+    for (size_t i = 0; i < 4; i++) {
+        message[i] = xorWords(message[i], expandedKey[i]);
+    }
+    for (size_t r = 1; r < 10; r++) {
+        message = subBytes(message);
+        message = shiftRows(message);
+        mixColumns(message);
+        for (size_t i = 0; i < 4; i++) {
+            message[i] = xorWords(message[i], expandedKey[r * 4 + i]);
+        }
+    }
+    message = subBytes(message);
+    message = shiftRows(message);
+    for (size_t i = 0; i < 4; i++) {
+        message[i] = xorWords(message[i], expandedKey[40 + i]);
+    }
+    return message;
+}
+////// Aes use functions //////
