@@ -8,9 +8,13 @@
 #ifndef UTILS_HPP_
 #define UTILS_HPP_
 
+#include <string>
+
 class Utils {
     public:
         void printHelp(void);
+        std::string decodeHex(const std::string &value);
+        unsigned char hexValue(char value);
 };
 
 #endif /* !UTILS_HPP_ */
