@@ -40,9 +40,10 @@ bool aes::invShiftRowBytes(std::vector<std::vector<uint8_t>> &block, const size_
 {
     if (block.size() != 4)
         return false;
-    for (size_t i = 0; i < 4; i++)
+    for (size_t i = 0; i < 4; i++) {
         if (block[i].size() != 4)
             return false;
+    }
     uint8_t lastByte = block[3][byte];
     block[3][byte] = block[2][byte];
     block[2][byte] = block[1][byte];
@@ -58,9 +59,10 @@ std::vector<std::vector<uint8_t>> aes::invShiftRows(const std::vector<std::vecto
     if (block.size() != 4)
         return {};
     for (size_t i = 0; i < 4; i++) {
-        for (size_t j = 0; j < i; j++)
+        for (size_t j = 0; j < i; j++) {
             if (!invShiftRowBytes(shiftedBlock, i))
                 return {};
+        }
     }
     return shiftedBlock;
 }
