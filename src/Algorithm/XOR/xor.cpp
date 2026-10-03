@@ -22,6 +22,7 @@ std::string Xor::withoutLineEnding(const std::string &value)
     return result;
 }
 
+// Function to apply XOR operation between the message and the decoded key
 std::string Xor::applyXor(const std::string &message, const std::string &key)
 {
     if (key.empty())
@@ -33,6 +34,7 @@ std::string Xor::applyXor(const std::string &message, const std::string &key)
     return result;
 }
 
+// Function to encode a string into its hexadecimal representation
 std::string Xor::encodeHex(const std::string &value)
 {
     std::ostringstream result;
@@ -42,12 +44,14 @@ std::string Xor::encodeHex(const std::string &value)
     return result.str();
 }
 
+// Function to cipher a message using XOR and a given key
 void Xor::cipher(const std::string &message, const std::string &key, Utils utils) {
     const std::string input = withoutLineEnding(message);
     const std::string reversedInput(input.rbegin(), input.rend());
     std::cout << encodeHex(applyXor(reversedInput, utils.decodeHex(key))) << std::endl;
 }
 
+// Function to decipher a message using XOR and a given key
 void Xor::decipher(const std::string &message, const std::string &key, Utils utils) {
     const std::string input = utils.decodeHex(withoutLineEnding(message));
     const std::string result = applyXor(input, utils.decodeHex(key));

@@ -8,6 +8,7 @@
 #include "Utils.hpp"
 #include <iostream>
 
+// Function to convert a hexadecimal character to its corresponding integer value
 unsigned char Utils::hexValue(char value)
 {
     if (value >= '0' && value <= '9')
@@ -30,6 +31,7 @@ std::string Utils::decodeHex(const std::string &value)
     return result;
 }
 
+// Function to print the help message
 void Utils::printHelp(void)
 {
     std::cout << "USAGE" << std::endl;
