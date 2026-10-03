@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2026
 ** pgp [WSL: Ubuntu]
 ** File description:
-** subWord
+** AesCypher
 */
 
 #include "AES/Aes.hpp"
