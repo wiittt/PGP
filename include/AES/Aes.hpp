@@ -17,6 +17,7 @@ class aes {
         aes() = default;
         ~aes() = default;
 
+        // Cyphering
         std::vector<uint8_t> AddRoundKey(const std::vector<uint8_t> &message, const std::vector<uint8_t> &key) const;
         std::vector<uint8_t> subWord(const std::vector<uint8_t> &word) const;
         std::vector<std::vector<uint8_t>> subBytes(const std::vector<std::vector<uint8_t>> &block) const;
@@ -30,7 +31,18 @@ class aes {
         uint8_t xtime(uint8_t byte) const;
         void mixColumn(std::vector<uint8_t> &column) const;
         void mixColumns(std::vector<std::vector<uint8_t>> &columns) const;
-        std::vector<std::vector<uint8_t>> aes::aesCypherMsg(
+        std::vector<std::vector<uint8_t>> aesCypherMsg(
+            std::vector<std::vector<uint8_t>> key,
+            std::vector<std::vector<uint8_t>> message) const;
+        
+        // Decyphering
+        std::vector<uint8_t> invSubWord(const std::vector<uint8_t> &word) const;
+        std::vector<std::vector<uint8_t>> invSubBytes(const std::vector<std::vector<uint8_t>> &block) const;
+        bool invShiftRowBytes(std::vector<std::vector<uint8_t>> &block, const size_t &byte) const;
+        std::vector<std::vector<uint8_t>> invShiftRows(const std::vector<std::vector<uint8_t>> &block) const;
+        void invMixColumn(std::vector<uint8_t> &column) const;
+        void invMixColumns(std::vector<std::vector<uint8_t>> &columns) const;
+        std::vector<std::vector<uint8_t>> aesDecypherMsg(
             std::vector<std::vector<uint8_t>> key,
             std::vector<std::vector<uint8_t>> message) const;
 
