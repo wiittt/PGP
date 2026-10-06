@@ -8,7 +8,8 @@
 NAME	=	my_pgp
 
 SRC	=	src/main.cpp				\
-		src/Utils/utils.cpp
+		src/Utils/utils.cpp			\
+		src/Algorithm/XOR/xor.cpp
 
 CXX	=	clang++
 

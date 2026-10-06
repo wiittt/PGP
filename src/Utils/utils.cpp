@@ -6,8 +6,32 @@
 */
 
 #include "Utils.hpp"
-#include "iostream"
+#include <iostream>
 
+// Function to convert a hexadecimal character to its corresponding integer value
+unsigned char Utils::hexValue(char value)
+{
+    if (value >= '0' && value <= '9')
+        return value - '0';
+    if (value >= 'a' && value <= 'f')
+        return value - 'a' + 10;
+    if (value >= 'A' && value <= 'F')
+        return value - 'A' + 10;
+    throw std::invalid_argument("Invalid hexadecimal input");
+}
+
+std::string Utils::decodeHex(const std::string &value)
+{
+    if (value.size() % 2 != 0)
+        throw std::invalid_argument("Hexadecimal input must have an even length");
+
+    std::string result;
+    for (size_t i = 0; i < value.size(); i += 2)
+        result += static_cast<char>((hexValue(value[i]) << 4) | hexValue(value[i + 1]));
+    return result;
+}
+
+// Function to print the help message
 void Utils::printHelp(void)
 {
     std::cout << "USAGE" << std::endl;
