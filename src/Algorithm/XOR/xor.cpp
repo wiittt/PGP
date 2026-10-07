@@ -57,3 +57,33 @@ void Xor::decipher(const std::string &message, const std::string &key, Utils uti
     const std::string result = applyXor(input, utils.decodeHex(key));
     std::cout << std::string(result.rbegin(), result.rend()) << std::endl;
 }
+
+std::string Xor::readMessage(bool blockMode)
+{
+    std::string message;
+ 
+    if (blockMode)
+        std::getline(std::cin, message);
+    else
+        message.assign(std::istreambuf_iterator<char>(std::cin), std::istreambuf_iterator<char>());
+    return message;
+}
+
+int Xor::runXor(const Utils &u)
+{
+    Xor algo;
+    const std::string message = readMessage(u.isBlockMode());
+ 
+    try {
+        if (u.getMode() == Mode::CIPHER)
+            algo.cipher(message, u.getKey(), u);
+        else if (u.getMode() == Mode::DECIPHER)
+            algo.decipher(message, u.getKey(), u);
+        else
+            return 84;
+    } catch (const std::exception &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
+    }
+    return 0;
+}
