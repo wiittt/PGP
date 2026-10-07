@@ -114,13 +114,16 @@ std::vector<std::vector<uint8_t>> aes::aesDecypherMsg(
     std::vector<std::vector<uint8_t>> message) const
 {
     std::vector<std::vector<uint8_t>> expandedKey = keyExpansion(key);
+    size_t nr = key.size() + 6;
 
+    if (expandedKey.empty())
+        return {};
     for (size_t i = 0; i < 4; i++) {
-        message[i] = xorWords(message[i], expandedKey[40 + i]);
+        message[i] = xorWords(message[i], expandedKey[nr * 4 + i]);
     }
     message = invShiftRows(message);
     message = invSubBytes(message);
-    for (size_t r = 9; r > 0; r--) {
+    for (size_t r = nr - 1; r > 0; r--) {
         for (size_t i = 0; i < 4; i++) {
             message[i] = xorWords(message[i], expandedKey[r * 4 + i]);
         }

@@ -109,12 +109,18 @@ bool aes::applyFunctionsExp(std::vector<uint8_t> &word, const size_t &round) con
 std::vector<std::vector<uint8_t>> aes::keyExpansion(const std::vector<std::vector<uint8_t>> &key) const
 {
     std::vector<std::vector<uint8_t>> expandedKey(key);
+    size_t nk = key.size();
+    size_t nr = nk + 6;
 
-    for (size_t i = 4; i < 44; i++) {
+    if (nk != 4 && nk != 6 && nk != 8)
+        return {};
+    for (size_t i = nk; i < 4 * (nr + 1); i++) {
         expandedKey.push_back(expandedKey[i - 1]);
-        if (i % 4 == 0)
-            applyFunctionsExp(expandedKey[i], ((i / 4) - 1));
-        expandedKey[i] = xorWords(expandedKey[i], expandedKey[i - 4]);
+        if (i % nk == 0)
+            applyFunctionsExp(expandedKey[i], ((i / nk) - 1));
+        else if (nk == 8 && i % nk == 4) // AES-256 only: extra subWord in the middle of each 8 words
+            expandedKey[i] = subWord(expandedKey[i]);
+        expandedKey[i] = xorWords(expandedKey[i], expandedKey[i - nk]);
     }
     return expandedKey;
 }
@@ -165,11 +171,14 @@ std::vector<std::vector<uint8_t>> aes::aesCypherMsg(
     std::vector<std::vector<uint8_t>> message) const
 {
     std::vector<std::vector<uint8_t>> expandedKey = keyExpansion(key);
+    size_t nr = key.size() + 6;
 
+    if (expandedKey.empty())
+        return {};
     for (size_t i = 0; i < 4; i++) {
         message[i] = xorWords(message[i], expandedKey[i]);
     }
-    for (size_t r = 1; r < 10; r++) {
+    for (size_t r = 1; r < nr; r++) {
         message = subBytes(message);
         message = shiftRows(message);
         mixColumns(message);
@@ -180,7 +189,7 @@ std::vector<std::vector<uint8_t>> aes::aesCypherMsg(
     message = subBytes(message);
     message = shiftRows(message);
     for (size_t i = 0; i < 4; i++) {
-        message[i] = xorWords(message[i], expandedKey[40 + i]);
+        message[i] = xorWords(message[i], expandedKey[nr * 4 + i]);
     }
     return message;
 }
