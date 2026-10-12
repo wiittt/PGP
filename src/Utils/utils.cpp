@@ -9,7 +9,7 @@
 #include <iostream>
 
 // Function to convert a hexadecimal character to its corresponding integer value
-unsigned char Utils::hexValue(char value)
+unsigned char Utils::hexValue(char value) const
 {
     if (value >= '0' && value <= '9')
         return value - '0';
@@ -20,7 +20,7 @@ unsigned char Utils::hexValue(char value)
     throw std::invalid_argument("Invalid hexadecimal input");
 }
 
-std::string Utils::decodeHex(const std::string &value)
+std::string Utils::decodeHex(const std::string &value) const
 {
     if (value.size() % 2 != 0)
         throw std::invalid_argument("Hexadecimal input must have an even length");

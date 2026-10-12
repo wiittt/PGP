@@ -7,6 +7,7 @@
 
 #include "Utils.hpp"
 #include "Xor.hpp"
+#include "AES/Aes.hpp"
 #include <iostream>
 
 static int dispatch(const Utils &u)
@@ -14,6 +15,8 @@ static int dispatch(const Utils &u)
     switch (u.getAlgorithm()) {
         case ALGORITHM::XOR:
             return Xor().runXor(u);
+        case ALGORITHM::AES:
+            return aes().runAes(u);
         default:
             return 84;
     }
@@ -24,9 +27,9 @@ int main(int ac, char **av)
     (void)ac;
     Utils utils;
 
-    if (utils.parsing(av) == EPITECH_ERR) {
-        std::cerr << "Invalid arguments\n";
+    if (utils.parsing(av) == EPITECH_ERR)
         return EPITECH_ERR;
-    }
+    if (utils.isHelp())
+        return 0;
     return dispatch(utils);
 }
