@@ -7,10 +7,14 @@
 
 NAME	=	my_pgp
 
-SRC	=	src/main.cpp				\
-		src/Utils/utils.cpp			\
-		src/Utils/parsing.cpp		\
-		src/Algorithm/XOR/xor.cpp
+SRC	=	src/main.cpp							\
+		src/Utils/utils.cpp						\
+		src/Utils/parsing.cpp					\
+		src/Algorithm/XOR/xor.cpp				\
+		src/Algorithm/AES/addKeyRound.cpp		\
+		src/Algorithm/AES/Aes.cpp				\
+		src/Algorithm/AES/AesCypher.cpp			\
+		src/Algorithm/AES/AesDecypher.cpp		\
 
 CXX	=	clang++
 

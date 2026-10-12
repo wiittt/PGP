@@ -118,7 +118,7 @@ std::vector<std::vector<uint8_t>> aes::keyExpansion(const std::vector<std::vecto
         expandedKey.push_back(expandedKey[i - 1]);
         if (i % nk == 0)
             applyFunctionsExp(expandedKey[i], ((i / nk) - 1));
-        else if (nk == 8 && i % nk == 4) // AES-256 only: extra subWord in the middle of each 8 words
+        else if (nk == 8 && i % nk == 4)
             expandedKey[i] = subWord(expandedKey[i]);
         expandedKey[i] = xorWords(expandedKey[i], expandedKey[i - nk]);
     }

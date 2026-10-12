@@ -8,7 +8,9 @@
 #ifndef AES_HPP_
 #define AES_HPP_
 
+#include "Utils.hpp"
 #include <array>
+#include <string>
 #include <vector>
 #include <stdint.h>
 
@@ -46,6 +48,14 @@ class aes {
             std::vector<std::vector<uint8_t>> key,
             std::vector<std::vector<uint8_t>> message) const;
 
+        // Utils interface
+        std::vector<std::vector<uint8_t>> toMatrix(const std::string &bytes, bool isNumber) const;
+        std::string fromMatrix(const std::vector<std::vector<uint8_t>> &matrix, bool isNumber) const;
+        std::string cypherMessage(const std::string &message, const std::string &key, bool blockMode) const;
+        std::string decypherMessage(const std::string &message, const std::string &key, bool blockMode) const;
+        int runAes(const Utils &utils) const;
+
+        static constexpr size_t BLOCK_SIZE = 16;
 
         static constexpr std::array<unsigned char, 256> SBOX = {
             0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76, // 0x
