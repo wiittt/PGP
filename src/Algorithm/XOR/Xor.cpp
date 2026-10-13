@@ -5,7 +5,7 @@
 ** xor
 */
 
-#include "Xor.hpp"
+#include "XOR/Xor.hpp"
 #include "Utils.hpp"
 #include <iomanip>
 #include <iostream>

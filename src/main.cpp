@@ -6,7 +6,7 @@
 */
 
 #include "Utils.hpp"
-#include "Xor.hpp"
+#include "XOR/Xor.hpp"
 #include "AES/Aes.hpp"
 #include <iostream>
 
