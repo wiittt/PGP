@@ -10,22 +10,25 @@ NAME	=	my_pgp
 SRC	=	src/main.cpp							\
 		src/Utils/utils.cpp						\
 		src/Utils/parsing.cpp					\
-		src/Algorithm/XOR/xor.cpp				\
+		src/Algorithm/XOR/Xor.cpp				\
 		src/Algorithm/AES/addKeyRound.cpp		\
 		src/Algorithm/AES/Aes.cpp				\
 		src/Algorithm/AES/AesCypher.cpp			\
 		src/Algorithm/AES/AesDecypher.cpp		\
+		src/Algorithm/RSA/Rsa.cpp				\
+		src/Algorithm/RSA/genKeys.cpp			\
 
 CXX	=	clang++
 
 OBJ	=	$(SRC:.cpp=.o)
 
 CXXFLAGS	=	-std=c++20 -Wall -Wextra -Werror -iquote include/ -I./include
+LDLIBS	+=	-lgmpxx -lgmp
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CXX) -o $(NAME) $(OBJ) $(CXXFLAGS)
+	$(CXX) -o $(NAME) $(OBJ) $(CXXFLAGS) $(LDLIBS)
 
 clean:
 	$(RM) $(OBJ)

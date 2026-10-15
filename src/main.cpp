@@ -8,6 +8,7 @@
 #include "Utils.hpp"
 #include "XOR/Xor.hpp"
 #include "AES/Aes.hpp"
+#include "RSA/Rsa.hpp"
 #include <iostream>
 
 static int dispatch(const Utils &u)
@@ -17,8 +18,12 @@ static int dispatch(const Utils &u)
             return Xor().runXor(u);
         case ALGORITHM::AES:
             return aes().runAes(u);
+        case ALGORITHM::RSA:
+            if (u.getMode() == Mode::GENERATE)
+                return Rsa().genKeys(u);
+            return EPITECH_ERR;
         default:
-            return 84;
+            return EPITECH_ERR;
     }
 }
 
