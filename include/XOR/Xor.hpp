@@ -17,7 +17,6 @@ class Xor : public IAlgorithm {
         void decipher(const std::string &message, const std::string &key, Utils utils);
         std::string withoutLineEnding(const std::string &value);
         std::string applyXor(const std::string &message, const std::string &key);
-        std::string encodeHex(const std::string &value);
         int runXor(const Utils &utils);
         std::string readMessage(bool blockMode);
 };

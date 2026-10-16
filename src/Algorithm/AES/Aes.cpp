@@ -132,10 +132,10 @@ int aes::runAes(const Utils &utils) const
         else if (utils.getMode() == Mode::DECIPHER)
             std::cout << decypherMessage(utils.decodeHex(input), key, utils.isBlockMode()) << std::endl;
         else
-            return 84;
+            return EPITECH_ERR;
     } catch (const std::exception &e) {
         std::cerr << e.what() << std::endl;
-        return 84;
+        return EPITECH_ERR;
     }
     return 0;
 }
