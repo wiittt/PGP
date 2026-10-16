@@ -8,17 +8,15 @@
 #ifndef XOR_HPP_
 #define XOR_HPP_
 
-#include "IAlgorithm.hpp"
+#include "Utils.hpp"
 #include <string>
 
-class Xor : public IAlgorithm {
+class Xor {
     public:
-        void cipher(const std::string &message, const std::string &key, Utils utils);
-        void decipher(const std::string &message, const std::string &key, Utils utils);
-        std::string withoutLineEnding(const std::string &value);
+        std::string cipher(const std::string &message, const std::string &key, Utils utils);
+        std::string decipher(const std::string &message, const std::string &key, Utils utils);
         std::string applyXor(const std::string &message, const std::string &key);
         int runXor(const Utils &utils);
-        std::string readMessage(bool blockMode);
 };
 
 #endif /* !XOR_HPP_ */

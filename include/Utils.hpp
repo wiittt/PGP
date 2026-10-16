@@ -18,8 +18,8 @@ enum ALGORITHM {
     XOR,
     AES,
     RSA,
-    PGP_XOR, // Pas encore implémenté
-    PGP_AES  // Pas encore implémenté
+    PGP_XOR,
+    PGP_AES
 };
  
 enum class Mode {
@@ -39,8 +39,10 @@ class Utils {
     public:
         void printHelp(void);
         std::string decodeHex(const std::string &value) const;
-        std::string encodeHex(const std::string &value);
+        std::string encodeHex(const std::string &value) const;
         unsigned char hexValue(char value) const;
+        std::string readMessage(void) const;
+        std::string withoutLineEnding(const std::string &value) const;
         int parsing(char **av);
         ALGORITHM getAlgorithm(void) const { return algorithm; }
         Mode getMode(void) const { return mode; }

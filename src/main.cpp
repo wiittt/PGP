@@ -9,6 +9,7 @@
 #include "XOR/Xor.hpp"
 #include "AES/Aes.hpp"
 #include "RSA/Rsa.hpp"
+#include "PGP/Pgp.hpp"
 #include <iostream>
 
 static int dispatch(const Utils &u)
@@ -22,6 +23,10 @@ static int dispatch(const Utils &u)
             if (u.getMode() == Mode::GENERATE)
                 return Rsa().genKeys(u);
             return Rsa().runRsa(u);
+        case ALGORITHM::PGP_XOR:
+            return Pgp().runXor(u);
+        case ALGORITHM::PGP_AES:
+            return Pgp().runAes(u);
         default:
             return EPITECH_ERR;
     }

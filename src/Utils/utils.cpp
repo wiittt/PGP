@@ -8,6 +8,8 @@
 #include "Utils.hpp"
 #include <iostream>
 #include <iomanip>
+#include <iterator>
+#include <sstream>
 
 // Function to convert a hexadecimal character to its corresponding integer value
 unsigned char Utils::hexValue(char value) const
@@ -22,7 +24,7 @@ unsigned char Utils::hexValue(char value) const
 }
 
 // Function to encode a string into its hexadecimal representation
-std::string Utils::encodeHex(const std::string &value)
+std::string Utils::encodeHex(const std::string &value) const
 {
     std::ostringstream result;
 
@@ -40,6 +42,29 @@ std::string Utils::decodeHex(const std::string &value) const
     std::string result;
     for (size_t i = 0; i < value.size(); i += 2)
         result += static_cast<char>((hexValue(value[i]) << 4) | hexValue(value[i + 1]));
+    return result;
+}
+
+// Function to read the MESSAGE from stdin: one line in block mode, everything otherwise
+std::string Utils::readMessage(void) const
+{
+    std::string message;
+
+    if (blockMode)
+        std::getline(std::cin, message);
+    else
+        message.assign(std::istreambuf_iterator<char>(std::cin), std::istreambuf_iterator<char>());
+    return message;
+}
+
+std::string Utils::withoutLineEnding(const std::string &value) const
+{
+    std::string result = value;
+
+    if (!result.empty() && result.back() == '\n')
+        result.pop_back();
+    if (!result.empty() && result.back() == '\r')
+        result.pop_back();
     return result;
 }
 
