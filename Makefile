@@ -17,6 +17,7 @@ SRC	=	src/main.cpp							\
 		src/Algorithm/AES/AesDecypher.cpp		\
 		src/Algorithm/RSA/Rsa.cpp				\
 		src/Algorithm/RSA/genKeys.cpp			\
+		src/Algorithm/PGP/Pgp.cpp				\
 
 CXX	=	clang++
 

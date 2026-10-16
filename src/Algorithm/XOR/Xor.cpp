@@ -7,20 +7,8 @@
 
 #include "XOR/Xor.hpp"
 #include "Utils.hpp"
-#include <iomanip>
 #include <iostream>
-#include <sstream>
 #include <stdexcept>
-
-std::string Xor::withoutLineEnding(const std::string &value)
-{
-    std::string result = value;
-    if (!result.empty() && result.back() == '\n')
-        result.pop_back();
-    if (!result.empty() && result.back() == '\r')
-        result.pop_back();
-    return result;
-}
 
 // Function to apply XOR operation between the message and the decoded key
 std::string Xor::applyXor(const std::string &message, const std::string &key)
@@ -35,40 +23,29 @@ std::string Xor::applyXor(const std::string &message, const std::string &key)
 }
 
 // Function to cipher a message using XOR and a given key
-void Xor::cipher(const std::string &message, const std::string &key, Utils utils) {
-    const std::string input = withoutLineEnding(message);
+std::string Xor::cipher(const std::string &message, const std::string &key, Utils utils) {
+    const std::string input = utils.withoutLineEnding(message);
     const std::string reversedInput(input.rbegin(), input.rend());
-    std::cout << utils.encodeHex(applyXor(reversedInput, utils.decodeHex(key))) << std::endl;
+    return utils.encodeHex(applyXor(reversedInput, utils.decodeHex(key)));
 }
 
 // Function to decipher a message using XOR and a given key
-void Xor::decipher(const std::string &message, const std::string &key, Utils utils) {
-    const std::string input = utils.decodeHex(withoutLineEnding(message));
+std::string Xor::decipher(const std::string &message, const std::string &key, Utils utils) {
+    const std::string input = utils.decodeHex(utils.withoutLineEnding(message));
     const std::string result = applyXor(input, utils.decodeHex(key));
-    std::cout << std::string(result.rbegin(), result.rend()) << std::endl;
-}
-
-std::string Xor::readMessage(bool blockMode)
-{
-    std::string message;
- 
-    if (blockMode)
-        std::getline(std::cin, message);
-    else
-        message.assign(std::istreambuf_iterator<char>(std::cin), std::istreambuf_iterator<char>());
-    return message;
+    return std::string(result.rbegin(), result.rend());
 }
 
 int Xor::runXor(const Utils &u)
 {
     Xor algo;
-    const std::string message = readMessage(u.isBlockMode());
+    const std::string message = u.readMessage();
  
     try {
         if (u.getMode() == Mode::CIPHER)
-            algo.cipher(message, u.getKey(), u);
+            std::cout << algo.cipher(message, u.getKey(), u) << std::endl;
         else if (u.getMode() == Mode::DECIPHER)
-            algo.decipher(message, u.getKey(), u);
+            std::cout << algo.decipher(message, u.getKey(), u) << std::endl;
         else
             return EPITECH_ERR;
     } catch (const std::exception &e) {
