@@ -54,10 +54,11 @@ void Rsa::cipher(const std::string &message, const struct RsaKey &key, Utils uti
 
 void Rsa::decipher(const std::string &message, const struct RsaKey &key, Utils utils)
 {
-    (void)message;
-    (void)key;
-    (void)utils;
-    return;
+    mpz_class d = from_le_hex(key.exponent);
+    mpz_class N = from_le_hex(key.modulus);
+    mpz_class C = from_le_hex(message);
+    mpz_class M = powerMod(C, d, N);
+    std::cout << utils.decodeHex(to_le_hex(M)) << std::endl;
 }
 
 int Rsa::runRsa(const Utils &utils) const
