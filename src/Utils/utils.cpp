@@ -7,6 +7,7 @@
 
 #include "Utils.hpp"
 #include <iostream>
+#include <iomanip>
 
 // Function to convert a hexadecimal character to its corresponding integer value
 unsigned char Utils::hexValue(char value) const
@@ -18,6 +19,17 @@ unsigned char Utils::hexValue(char value) const
     if (value >= 'A' && value <= 'F')
         return value - 'A' + 10;
     throw std::invalid_argument("Invalid hexadecimal input");
+}
+
+// Function to encode a string into its hexadecimal representation
+std::string Utils::encodeHex(const std::string &value)
+{
+    std::ostringstream result;
+
+    result << std::hex << std::setfill('0');
+    for (unsigned char byte : value)
+        result << std::setw(2) << static_cast<unsigned int>(byte);
+    return result.str();
 }
 
 std::string Utils::decodeHex(const std::string &value) const

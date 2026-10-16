@@ -39,6 +39,7 @@ class Utils {
     public:
         void printHelp(void);
         std::string decodeHex(const std::string &value) const;
+        std::string encodeHex(const std::string &value);
         unsigned char hexValue(char value) const;
         int parsing(char **av);
         ALGORITHM getAlgorithm(void) const { return algorithm; }
