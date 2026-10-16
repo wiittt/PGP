@@ -21,7 +21,7 @@ static int dispatch(const Utils &u)
         case ALGORITHM::RSA:
             if (u.getMode() == Mode::GENERATE)
                 return Rsa().genKeys(u);
-            return EPITECH_ERR;
+            return Rsa().runRsa(u);
         default:
             return EPITECH_ERR;
     }

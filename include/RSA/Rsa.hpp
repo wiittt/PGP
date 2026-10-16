@@ -17,6 +17,7 @@ class Rsa : public IAlgorithm {
         void decipher(const std::string &message, const std::string &key, Utils utils);
         int genKeys(const Utils &utils);
         int rsa_generate(const std::string &ps, const std::string &qs);
+        int runRsa(const Utils &utils) const;
 
     private:
 };

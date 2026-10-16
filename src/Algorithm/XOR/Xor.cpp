@@ -80,10 +80,10 @@ int Xor::runXor(const Utils &u)
         else if (u.getMode() == Mode::DECIPHER)
             algo.decipher(message, u.getKey(), u);
         else
-            return 84;
+            return EPITECH_ERR;
     } catch (const std::exception &e) {
         std::cerr << e.what() << std::endl;
-        return 84;
+        return EPITECH_ERR;
     }
     return 0;
 }
