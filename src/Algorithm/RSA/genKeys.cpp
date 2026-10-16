@@ -10,12 +10,13 @@
 #include <iostream>
 #include <string>
 #include <cstdlib>
+#include <stdexcept>
 
 // Convert a little-endian hexadecimal string to an mpz_class
 mpz_class Rsa::from_le_hex(const std::string &s)
 {
     if (s.empty() || s.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos)
-        throw std::string("Invalid hexadecimal number");
+        throw std::invalid_argument("Invalid hexadecimal number");
     std::string str = (s.size() % 2) ? "0" + s : s;
     std::string be;
     for (size_t i = str.size(); i >= 2; i -= 2)
@@ -57,12 +58,12 @@ int Rsa::rsa_generate(const std::string &ps, const std::string &qs)
         }
     }
     if (e == 0)
-        throw std::string("No valid public exponent");
+        throw std::invalid_argument("No valid public exponent");
 
     // d = e^-1 mod lambda
     mpz_class d;
     if (!mpz_invert(d.get_mpz_t(), e.get_mpz_t(), lambda.get_mpz_t()))
-        throw std::string("Cannot compute private exponent");
+        throw std::invalid_argument("Cannot compute private exponent");
     std::cout << "public key: "  << to_le_hex(e) << "-" << to_le_hex(n) << "\n";
     std::cout << "private key: " << to_le_hex(d) << "-" << to_le_hex(n) << "\n";
     return 0;
@@ -73,7 +74,12 @@ int Rsa::genKeys(const Utils &utils)
     std::string ps = utils.getPrimeP();
     std::string qs = utils.getPrimeQ();
 
-    if (ps.empty() || qs.empty())
-        throw std::string("Missing parameters for RSA key generation");
-    return rsa_generate(ps, qs);
+    try {
+        if (ps.empty() || qs.empty())
+            throw std::invalid_argument("Missing parameters for RSA key generation");
+        return rsa_generate(ps, qs);
+    } catch (const std::exception &e) {
+        std::cerr << e.what() << std::endl;
+        return EPITECH_ERR;
+    }
 }

@@ -7,43 +7,8 @@
 
 #include "AES/Aes.hpp"
 #include <algorithm>
-#include <iomanip>
 #include <iostream>
-#include <iterator>
-#include <sstream>
 #include <stdexcept>
-
-static std::string readMessage(bool blockMode)
-{
-    std::string message;
-
-    if (blockMode)
-        std::getline(std::cin, message);
-    else
-        message.assign(std::istreambuf_iterator<char>(std::cin), std::istreambuf_iterator<char>());
-    return message;
-}
-
-static std::string withoutLineEnding(const std::string &value)
-{
-    std::string result = value;
-
-    if (!result.empty() && result.back() == '\n')
-        result.pop_back();
-    if (!result.empty() && result.back() == '\r')
-        result.pop_back();
-    return result;
-}
-
-static std::string encodeHex(const std::string &value)
-{
-    std::ostringstream result;
-
-    result << std::hex << std::setfill('0');
-    for (unsigned char byte : value)
-        result << std::setw(2) << static_cast<unsigned int>(byte);
-    return result.str();
-}
 
 static void checkKeySize(const std::string &key)
 {
@@ -124,11 +89,11 @@ std::string aes::decypherMessage(const std::string &message, const std::string &
 int aes::runAes(const Utils &utils) const
 {
     try {
-        const std::string input = withoutLineEnding(readMessage(utils.isBlockMode()));
+        const std::string input = utils.withoutLineEnding(utils.readMessage());
         const std::string key = utils.decodeHex(utils.getKey());
 
         if (utils.getMode() == Mode::CIPHER)
-            std::cout << encodeHex(cypherMessage(input, key, utils.isBlockMode())) << std::endl;
+            std::cout << utils.encodeHex(cypherMessage(input, key, utils.isBlockMode())) << std::endl;
         else if (utils.getMode() == Mode::DECIPHER)
             std::cout << decypherMessage(utils.decodeHex(input), key, utils.isBlockMode()) << std::endl;
         else
