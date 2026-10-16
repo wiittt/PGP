@@ -7,13 +7,12 @@
 
 #include "Utils.hpp"
 #include "RSA/Rsa.hpp"
-#include <gmpxx.h>
 #include <iostream>
 #include <string>
 #include <cstdlib>
 
 // Convert a little-endian hexadecimal string to an mpz_class
-static mpz_class from_le_hex(const std::string &s)
+mpz_class Rsa::from_le_hex(const std::string &s)
 {
     if (s.empty() || s.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos)
         throw std::string("Invalid hexadecimal number");
@@ -25,7 +24,7 @@ static mpz_class from_le_hex(const std::string &s)
 }
 
 // Convert an mpz_class to a little-endian hexadecimal string
-static std::string to_le_hex(const mpz_class &n)
+std::string Rsa::to_le_hex(const mpz_class &n)
 {
     std::string be = n.get_str(16);
     if (be.size() % 2)

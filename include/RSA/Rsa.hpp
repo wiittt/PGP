@@ -9,15 +9,17 @@
 #define RSA_HPP_
 
 #include "Utils.hpp"
-#include "IAlgorithm.hpp"
+#include <gmpxx.h>
 
-class Rsa : public IAlgorithm {
+class Rsa {
     public:
-        void cipher(const std::string &message, const std::string &key, Utils utils);
-        void decipher(const std::string &message, const std::string &key, Utils utils);
+        void cipher(const std::string &message, const struct RsaKey &key, Utils utils);
+        void decipher(const std::string &message, const struct RsaKey &key, Utils utils);
         int genKeys(const Utils &utils);
         int rsa_generate(const std::string &ps, const std::string &qs);
         int runRsa(const Utils &utils) const;
+        mpz_class from_le_hex(const std::string &s);
+        std::string to_le_hex(const mpz_class &n);
 
     private:
 };

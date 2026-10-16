@@ -6,10 +6,20 @@
 */
 
 #include "RSA/Rsa.hpp"
+#include <gmpxx.h>
 #include <iostream>
+#include <iomanip>
 
 // RSA (Rivest–Shamir–Adleman)
 // Cipher et decipher des messages en fonctions des clés private / public
+
+mpz_class powerMod(const mpz_class &base, const mpz_class &exp, const mpz_class &mod)
+{
+    mpz_class res;
+
+    mpz_powm(res.get_mpz_t(), base.get_mpz_t(), exp.get_mpz_t(), mod.get_mpz_t());
+    return res;
+}
 
 static std::string readMessage(bool blockMode)
 {
@@ -33,16 +43,16 @@ static std::string withoutLineEnding(const std::string &value)
     return result;
 }
 
-void Rsa::cipher(const std::string &message, const std::string &key, Utils utils)
+void Rsa::cipher(const std::string &message, const struct RsaKey &key, Utils utils)
 {
-    (void)message;
-    (void)key;
-    (void)utils;
-    return;
+    mpz_class e = from_le_hex(key.exponent);
+    mpz_class N = from_le_hex(key.modulus);
+    mpz_class M = from_le_hex(utils.encodeHex(message));
+    mpz_class C = powerMod(M, e, N);
+    std::cout << to_le_hex(C) << std::endl;
 }
-        
 
-void Rsa::decipher(const std::string &message, const std::string &key, Utils utils)
+void Rsa::decipher(const std::string &message, const struct RsaKey &key, Utils utils)
 {
     (void)message;
     (void)key;
@@ -56,7 +66,7 @@ int Rsa::runRsa(const Utils &utils) const
 
     try {
         const std::string input = withoutLineEnding(readMessage(utils.isBlockMode()));
-        const std::string key = utils.decodeHex(utils.getKey());
+        const struct RsaKey key = utils.getRsaKey();
 
         if (utils.getMode() == Mode::CIPHER)
             rsa.cipher(input, key, utils);
