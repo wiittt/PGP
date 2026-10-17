@@ -1,0 +1,20 @@
+/*
+** EPITECH PROJECT, 2026
+** pgp [WSL: Ubuntu]
+** File description:
+** Paillier
+*/
+
+#ifndef PAILLIER_HPP_
+#define PAILLIER_HPP_
+#include "Rsa.hpp"
+
+class Paillier {
+    public:
+        std::string cipher(const std::string &message, const struct RsaKey &key, Utils utils) const;
+        std::string decipher(const std::string &message, const struct RsaKey &key, Utils utils) const;
+        int runPaillier(const Utils &utils) const;
+
+};
+
+#endif /* !PAILLER_HPP_ */

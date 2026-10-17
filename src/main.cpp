@@ -10,6 +10,7 @@
 #include "AES/Aes.hpp"
 #include "RSA/Rsa.hpp"
 #include "PGP/Pgp.hpp"
+#include "Pailler.hpp"
 #include <iostream>
 
 static int dispatch(const Utils &u)
@@ -27,6 +28,10 @@ static int dispatch(const Utils &u)
             return Pgp().runXor(u);
         case ALGORITHM::PGP_AES:
             return Pgp().runAes(u);
+        case ALGORITHM::PAILLIER:
+            if (u.getMode() == Mode::GENERATE)
+                return Rsa().genKeys(u);
+            return Pailler().runPailler(u);
         default:
             return EPITECH_ERR;
     }
