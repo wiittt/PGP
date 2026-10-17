@@ -111,8 +111,8 @@ void Utils::parseKey(const std::string &value)
 
 void Utils::parsePrimes(const std::vector<std::string> &values)
 {
-    if (algorithm != ALGORITHM::RSA)
-        throw std::invalid_argument("-g is only available with rsa");
+    if (algorithm != ALGORITHM::RSA && algorithm != ALGORITHM::PAILLIER )
+        throw std::invalid_argument("-g is only available with rsa and pailler");
     if (blockMode)
         throw std::invalid_argument("-b cannot be used with -g");
     if (values.size() != 2)

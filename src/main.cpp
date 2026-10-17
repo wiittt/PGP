@@ -10,7 +10,7 @@
 #include "AES/Aes.hpp"
 #include "RSA/Rsa.hpp"
 #include "PGP/Pgp.hpp"
-#include "Paillier.hpp"
+#include "PAILLIER/Paillier.hpp"
 #include <iostream>
 
 static int dispatch(const Utils &u)

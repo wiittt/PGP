@@ -7,7 +7,7 @@
 
 #ifndef PAILLIER_HPP_
 #define PAILLIER_HPP_
-#include "Rsa.hpp"
+#include "RSA/Rsa.hpp"
 
 class Paillier {
     public:
