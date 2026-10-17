@@ -18,9 +18,10 @@ class Rsa {
         int genKeys(const Utils &utils);
         int rsa_generate(const std::string &ps, const std::string &qs);
         int runRsa(const Utils &utils) const;
-        mpz_class from_le_hex(const std::string &s);
-        std::string to_le_hex(const mpz_class &n);
-
+        static mpz_class from_le_hex(const std::string &s);
+        static std::string to_le_hex(const mpz_class &n);
 };
+
+mpz_class powerMod(const mpz_class &base, const mpz_class &exp, const mpz_class &mod);
 
 #endif /* !RSA_HPP_ */

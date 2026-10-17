@@ -11,9 +11,10 @@
 
 class Paillier {
     public:
-        std::string cipher(const std::string &message, const struct RsaKey &key, Utils utils) const;
-        std::string decipher(const std::string &message, const struct RsaKey &key, Utils utils) const;
+        std::string cipher(const std::string &message, const struct RsaKey &key, const Utils &utils) const;
+        std::string decipher(const std::string &message, const struct RsaKey &key, const Utils &utils) const;
         int runPaillier(const Utils &utils) const;
+        int genKeys(const Utils &utils) const;
 
 };
 

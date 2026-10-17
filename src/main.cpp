@@ -30,7 +30,7 @@ static int dispatch(const Utils &u)
             return Pgp().runAes(u);
         case ALGORITHM::PAILLIER:
             if (u.getMode() == Mode::GENERATE)
-                return Rsa().genKeys(u);
+                return Paillier().genKeys(u);
             return Paillier().runPaillier(u);
         default:
             return EPITECH_ERR;
