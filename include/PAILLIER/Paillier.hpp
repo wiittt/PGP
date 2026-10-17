@@ -17,4 +17,4 @@ class Paillier {
 
 };
 
-#endif /* !PAILLER_HPP_ */
+#endif /* !PAILLIER_HPP_ */

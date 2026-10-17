@@ -19,7 +19,7 @@ static bool checkCryptoSystem(const std::string &name, ALGORITHM &algorithm)
         {"rsa", ALGORITHM::RSA},
         {"pgp-xor", ALGORITHM::PGP_XOR},
         {"pgp-aes", ALGORITHM::PGP_AES},
-        {"pailler", ALGORITHM::PAILLIER}
+        {"paillier", ALGORITHM::PAILLIER}
     };
     auto it = table.find(name);
 
