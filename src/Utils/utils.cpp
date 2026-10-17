@@ -79,12 +79,13 @@ void Utils::printHelp(void)
     std::cout << "\t   \"xor\"\tcomputation using XOR algorithm" << std::endl;
     std::cout << "\t   \"aes\"\tcomputation using AES algorithm" << std::endl;
     std::cout << "\t   \"rsa\"\tcomputation using RSA algorithm" << std::endl;
+    std::cout << "\t   \"paillier\"\tcomputation using PAILLIER algorithm" << std::endl;
     std::cout << "\t   \"pgp-xor\"\tcomputation using both RSA and XOR algorithm" << std::endl;
     std::cout << "\t   \"pgp-aes\"\tcomputation using both RSA and AES algorithm\n" << std::endl;
     std::cout << "\tMODE" << std::endl;
     std::cout << "\t   -c\t\tMESSAGE is clear and we want to cipher it" << std::endl;
     std::cout << "\t   -d\t\tMESSAGE is ciphered and we want to decipher it" << std::endl;
-    std::cout << "\t   -g\t\tP Q RSA only: dont read a MESSAGE, but instead generate a public and private key" << std::endl;
+    std::cout << "\t   -g\t\tP Q RSA & Paillier: dont read a MESSAGE, but instead generate a public and private key" << std::endl;
     std::cout << "\t   pair from the prime number P and Q\n" << std::endl;
     std::cout << "\tOPTIONS" << std::endl;
     std::cout << "\t   -b\tfor XOR, AES and PGP, only works on one block. The MESSAGE and the symmetric" << std::endl;
