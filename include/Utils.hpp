@@ -19,14 +19,15 @@ enum ALGORITHM {
     AES,
     RSA,
     PGP_XOR,
-    PGP_AES
+    PGP_AES,
+    PAILLIER
 };
  
 enum class Mode {
     NONE,
     CIPHER,
     DECIPHER,
-    GENERATE  // Pas encore implémenté (RSA only)
+    GENERATE
 };
 
 // Nombres hexadécimaux en little endian, tels que donnés en argument

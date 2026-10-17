@@ -18,7 +18,8 @@ static bool checkCryptoSystem(const std::string &name, ALGORITHM &algorithm)
         {"aes", ALGORITHM::AES},
         {"rsa", ALGORITHM::RSA},
         {"pgp-xor", ALGORITHM::PGP_XOR},
-        {"pgp-aes", ALGORITHM::PGP_AES}
+        {"pgp-aes", ALGORITHM::PGP_AES},
+        {"paillier", ALGORITHM::PAILLIER}
     };
     auto it = table.find(name);
 
@@ -100,6 +101,9 @@ void Utils::parseKey(const std::string &value)
             rsaKey = parseRsaKey(rsa);
             break;
         }
+        case ALGORITHM::PAILLIER:
+            rsaKey = parseRsaKey(value);
+            break;
         default:
             throw std::invalid_argument("unknown CRYPTO_SYSTEM");
     }
@@ -107,8 +111,8 @@ void Utils::parseKey(const std::string &value)
 
 void Utils::parsePrimes(const std::vector<std::string> &values)
 {
-    if (algorithm != ALGORITHM::RSA)
-        throw std::invalid_argument("-g is only available with rsa");
+    if (algorithm != ALGORITHM::RSA && algorithm != ALGORITHM::PAILLIER )
+        throw std::invalid_argument("-g is only available with rsa and pailler");
     if (blockMode)
         throw std::invalid_argument("-b cannot be used with -g");
     if (values.size() != 2)
